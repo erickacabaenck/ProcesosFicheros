@@ -1,0 +1,5 @@
+es\etg\dam\model\ProcesarFicheros.class
+es\etg\dam\model\ProcesoGrep.class
+es\etg\dam\controller\TerminalApp.class
+es\etg\dam\model\ProcesoLs.class
+es\etg\dam\view\ViewApp.class

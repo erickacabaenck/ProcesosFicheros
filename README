@@ -1,0 +1,21 @@
+# Proyecto: Procesar Ficheros (LS + GREP)
+
+##  Descripción
+Este proyecto simula el comportamiento de los comandos **`ls`** y **`grep`** del sistema operativo Linux, implementado en Java con el patrón de diseño.
+
+**Modelo–Vista–Controlador**
+
+ ### Relaciones ###
+
+TerminalApp --> ProcesarFicheros : usa para ejecutar comandos
+
+ProcesarFicheros --> ProcesoLs : ejecuta "ls"
+
+ProcesarFicheros --> ProcesoGrep : ejecuta "grep"
+
+TerminalApp --> ViewApp : solicita y muestra datos
+
+ViewApp --> TerminalApp : envía ruta y filtro
+
+Este es el plantuml ![alt text](image.png)
+

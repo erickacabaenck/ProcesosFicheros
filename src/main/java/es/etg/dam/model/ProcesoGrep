@@ -1,0 +1,19 @@
+package es.etg.dam.model;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class ProcesoGrep {
+
+    public List<String> ejecutarGrep(List<String> listado, String filtro) {
+        if (listado == null || filtro == null) {
+            return new ArrayList<>();
+        }
+
+        return listado.stream()
+                      .filter(linea -> linea.contains(filtro))
+                      .collect(Collectors.toList());
+    }
+}

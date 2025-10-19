@@ -1,0 +1,72 @@
+@startuml Procesos
+
+package "controller" {
+    class TerminalApp {
+        +main(args:String[])
+        +ejecutarLs(ruta:String): List<String>
+        +ejecutarGrep(listado:List<String>, filtro:String): List<String>
+        +mostrarResultado(listado:List<String>): void
+    }
+}
+
+package "model" {
+    class ProcesarFicheros {
+        +listarArchivos(ruta:String): List<String>
+        +filtrarArchivos(listado:List<String>, filtro:String): List<String>
+    }
+
+    class ProcesoLs {
+        +ejecutarLS(ruta:String): List<String>
+        +listarArchivos(ruta:String): List<String>
+    }
+
+    class ProcesoGrep {
+        +ejecutarGrep(listado:List<String>, filtro:String): List<String>
+        +ejecutarComandoGrep(listado:List<String>, filtro:String): List<String>
+    }
+}
+
+package "view" {
+    class ViewApp {
+        +pedirRuta(): String
+        +pedirFiltro(): String
+        +mostrarResultado(listado:List<String>): void
+    }
+}
+
+' ==== Relaciones ====
+TerminalApp --> ProcesarFicheros : usa para ejecutar comandos
+ProcesarFicheros --> ProcesoLs : ejecuta "ls"
+ProcesarFicheros --> ProcesoGrep : ejecuta "grep"
+TerminalApp --> ViewApp : solicita y muestra datos
+ViewApp --> TerminalApp : envía ruta y filtro
+
+' ==== Notas explicativas ====
+note top of TerminalApp
+  Flujo principal del programa:
+  1. La vista pide la ruta al usuario.
+  2. TerminalApp llama a ProcesarFicheros.listarArchivos() (LS).
+  3. TerminalApp recibe y analiza el listado.
+  4. TerminalApp pide el filtro a la vista.
+  5. TerminalApp llama a ProcesarFicheros.filtrarArchivos() (GREP).
+  6. TerminalApp recibe el resultado final.
+  7. TerminalApp pasa el resultado a la vista para mostrarlo.
+end note
+
+note right of ProcesarFicheros
+  Gestiona los comandos del sistema:
+  - Usa ProcesoLs para obtener el listado (ls).
+  - Usa ProcesoGrep para filtrar los resultados (grep).
+end note
+
+note right of ProcesoLs
+  Ejecuta el comando "ls" o lo simula
+  mediante la API de Java para listar archivos.
+end note
+
+note right of ProcesoGrep
+  Aplica un filtro sobre el listado recibido,
+  simulando el comportamiento del comando "grep".
+end note
+
+@enduml

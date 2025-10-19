@@ -1,0 +1,33 @@
+package es.etg.dam.model;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class ProcesoLs {
+
+    public List<String> ejecutarLS(String ruta) {
+        List<String> salida = new ArrayList<>();
+
+        try {
+            // Ejecuta el comando real: ls <ruta>
+            ProcessBuilder pb = new ProcessBuilder("bash", "-c", "ls " + ruta);
+            Process proceso = pb.start();
+
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(proceso.getInputStream()))) {
+                String linea;
+                while ((linea = br.readLine()) != null) {
+                    salida.add(linea);
+                }
+            }
+
+            proceso.waitFor();
+
+        } catch (IOException | InterruptedException e) {
+            salida.add("Error al ejecutar 'ls': " + e.getMessage());
+        }
+
+        return salida;
+    }
+}
